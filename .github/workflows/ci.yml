@@ -40,6 +40,6 @@ jobs:
         with:
           name: tempmon-win-x64
           path: |
-            src/TempMon.Desktop/bin/Release/net8.0-windows/win-x64/publish/TempMon.Desktop.exe
-            src/TempMon.Mcp/bin/Release/net8.0/win-x64/publish/TempMon.Mcp.exe
+            src/TempMon.Desktop/bin/Release/net10.0-windows/win-x64/publish/TempMon.Desktop.exe
+            src/TempMon.Mcp/bin/Release/net10.0/win-x64/publish/TempMon.Mcp.exe
           if-no-files-found: error

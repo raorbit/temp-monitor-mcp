@@ -6,7 +6,7 @@
     <AssemblyName>TempMon.Mcp.Tests</AssemblyName>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <!-- Net8.0, no admin, no hardware: these tests stub the HTTP transport and never poll a sensor. -->
+    <!-- net10.0, no admin, no hardware: these tests stub the HTTP transport and never poll a sensor. -->
   </PropertyGroup>
 
   <ItemGroup>
