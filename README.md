@@ -31,18 +31,31 @@ desktop app over localhost HTTP.
 
 | Project | Type | Role |
 |---|---|---|
-| `TempMon.Core` | class library (`net8.0-windows`) | LibreHardwareMonitor wrapper, the poller, the global lock, builds the immutable snapshot. The only code that reads hardware. |
-| `TempMon.Desktop` | WPF app (`net8.0-windows`, **elevated**) | Polls Core on a timer, renders the dashboard, hosts the HTTP server, writes the discovery file. |
-| `TempMon.Mcp` | console / stdio (`net8.0`, **no admin**) | Reads `endpoint.json`, HTTP-GETs the snapshot, exposes three MCP tools. |
+| `TempMon.Core` | class library (`net10.0-windows`) | LibreHardwareMonitor wrapper, the poller, the global lock, builds the immutable snapshot. The only code that reads hardware. |
+| `TempMon.Desktop` | WPF app (`net10.0-windows`, **elevated**) | Polls Core on a timer, renders the dashboard, hosts the HTTP server, writes the discovery file. |
+| `TempMon.Mcp` | console / stdio (`net10.0`, **no admin**) | Reads `endpoint.json`, HTTP-GETs the snapshot, exposes three MCP tools. |
 
 The MCP server deliberately does **not** reference Core — it can never load the sensor stack.
 
 ## Requirements
 
 - Windows 10/11, x64
-- [.NET 8 SDK](https://dotnet.microsoft.com/download) or newer to build
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) or newer to build (the apps target .NET 10 LTS)
   (the apps roll forward to a newer installed runtime — `RollForward=LatestMajor`)
 - Administrator rights to read sensors (the desktop app requests elevation via its manifest)
+
+### Runtime requirements for the released exes
+
+The release exes are **framework-dependent** single-file builds (`SelfContained=false` /
+`--no-self-contained`), so the matching shared runtimes must be installed (x64, version 10.0 or
+newer — they roll forward to a newer major via `RollForward=LatestMajor`):
+
+| Exe | Needs |
+|---|---|
+| `TempMon.Desktop.exe` | [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (WPF) **and** [ASP.NET Core 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (it hosts the in-process Kestrel HTTP server) |
+| `TempMon.Mcp.exe` | [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (plain console app; the Desktop Runtime also satisfies it) |
+
+The .NET 10 SDK (needed to build) already includes all three runtimes.
 
 ## Build
 

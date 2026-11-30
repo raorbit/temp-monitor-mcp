@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- net8.0-windows: Core targets the Windows TFM (LibreHardwareMonitorLib is Windows-only),
+    <!-- net10.0-windows: Core targets the Windows TFM (LibreHardwareMonitorLib is Windows-only),
          so the test project must match to reference it. -->
     <TargetFramework>$(WinTfm)</TargetFramework>
     <RootNamespace>TempMon.Core.Tests</RootNamespace>

@@ -42,7 +42,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            src/TempMon.Desktop/bin/Release/net8.0-windows/win-x64/publish/TempMon.Desktop.exe
-            src/TempMon.Mcp/bin/Release/net8.0/win-x64/publish/TempMon.Mcp.exe
+            src/TempMon.Desktop/bin/Release/net10.0-windows/win-x64/publish/TempMon.Desktop.exe
+            src/TempMon.Mcp/bin/Release/net10.0/win-x64/publish/TempMon.Mcp.exe
           fail_on_unmatched_files: true
           generate_release_notes: true
+          # Prepended to the generated notes. Both exes are framework-dependent single-file builds.
+          body: |
+            **Requirements** (Windows 10/11 x64; framework-dependent builds, so install the runtimes, version 10.0 or newer):
+            - `TempMon.Desktop.exe`: [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) **and** [ASP.NET Core 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64)
+            - `TempMon.Mcp.exe`: [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64)

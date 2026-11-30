@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <!-- Pure-WPF tray control: renders a custom dark TrayPopup, so no UseWindowsForms.
-       v2.0.1 targets net8.0-windows (2.0.0 added the net8.0 target). -->
+       v2.0.1 targets net8.0-windows (2.0.0 added the net8.0 target), which net10.0-windows consumes. -->
   <ItemGroup>
     <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="2.0.1" />
   </ItemGroup>
